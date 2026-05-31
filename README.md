@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# O Vapeur Casablanca
 
-## Getting Started
+Site vitrine premium (one-page) pour **O Vapeur**, boutique de cigarettes électroniques, puffs, e-liquides et accessoires à Casablanca.
 
-First, run the development server:
+Ce n'est **pas** un site e-commerce : aucun paiement, panier ni compte. L'objectif est de maximiser les clics vers **Glovo** et les appels téléphoniques.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router, export statique)
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion (animations)
+- Lucide Icons
+
+## Démarrage
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Commande        | Description                                  |
+| --------------- | -------------------------------------------- |
+| `npm run dev`   | Serveur de développement                     |
+| `npm run build` | Build de production + export statique (`out/`) |
+| `npm run lint`  | Lint ESLint                                  |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuration
 
-## Learn More
+Les informations de la boutique (téléphone, liens Glovo / Google Maps / WhatsApp) sont centralisées dans [`src/lib/site.ts`](src/lib/site.ts).
 
-To learn more about Next.js, take a look at the following resources:
+L'URL canonique du site est lue depuis la variable d'environnement `NEXT_PUBLIC_SITE_URL` (défaut : `https://o-vapeur.vercel.app`). Définissez-la pour les balises SEO / Open Graph / sitemap :
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+NEXT_PUBLIC_SITE_URL=https://votre-domaine.com
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Déploiement
 
-## Deploy on Vercel
+Le projet est configuré en **export statique** (`output: "export"`) et se déploie tel quel sur Vercel, Netlify ou tout hébergeur de fichiers statiques. Le dossier généré est `out/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sur Vercel : importez le dépôt, le build se fait automatiquement (`next build`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO
+
+- Métadonnées complètes + Open Graph + Twitter Card
+- Image OG générée dynamiquement (`src/app/opengraph-image.tsx`)
+- `sitemap.xml` et `robots.txt` générés
+- Données structurées JSON-LD (`Store`)
